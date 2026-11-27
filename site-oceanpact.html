@@ -485,6 +485,48 @@
   .case-flow{display:grid;gap:10px;}
   .case-lbl{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--color-primary);}
   .case-flow p{font-size:13.5px;line-height:1.5;margin:2px 0 0;}
+
+  /* ---------- MATRIZ DE REQUISITOS ---------- */
+  .rm-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px;}
+  .rm-kpi{background:var(--color-surface);border-radius:12px;padding:16px 18px;}
+  .rm-kpi b{display:block;font-size:26px;font-weight:700;line-height:1.1;color:var(--color-fg);}
+  .rm-kpi span{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--color-fg-muted);}
+  .rm-kpi.hl b{color:var(--color-primary);}
+  .rm-progress{height:8px;border-radius:99px;background:var(--color-border);overflow:hidden;margin:0 0 6px;display:flex;}
+  .rm-progress i{display:block;height:100%;}
+  .rm-progress-legend{font-size:12px;color:var(--color-fg-muted);margin-bottom:24px;}
+  .rm-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px;position:sticky;top:0;background:var(--color-bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--color-border);}
+  .rm-toolbar input,.rm-toolbar select{font-family:'Poppins',sans-serif;font-size:13px;padding:9px 12px;border:1px solid var(--color-border);border-radius:8px;background:#fff;color:var(--color-fg);}
+  .rm-toolbar input{flex:1;min-width:200px;}
+  .rm-toolbar button{font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:8px;border:1px solid var(--color-border);background:#fff;color:var(--color-fg);cursor:pointer;}
+  .rm-toolbar button:hover{border-color:var(--color-primary);color:var(--color-primary);}
+  .rm-toolbar button.on{background:var(--color-primary);border-color:var(--color-primary);color:#fff;}
+  .rm-count{font-size:12.5px;color:var(--color-fg-muted);margin-left:auto;}
+  .rm-cat{border:1px solid var(--color-border);border-radius:14px;margin-bottom:16px;overflow:hidden;}
+  .rm-cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--color-surface);font-weight:700;font-size:15px;}
+  .rm-cat>summary::-webkit-details-marker{display:none;}
+  .rm-cat>summary .rm-cat-n{margin-left:auto;font-size:12px;font-weight:600;color:var(--color-fg-muted);}
+  .rm-cat>summary i{color:var(--color-primary);transition:transform .15s ease;}
+  .rm-cat[open]>summary i{transform:rotate(90deg);}
+  .rm-item{display:grid;grid-template-columns:62px 1.5fr 1.2fr 190px;gap:18px;padding:18px 20px;border-top:1px solid var(--color-border);align-items:start;}
+  .rm-id{font-size:12px;font-weight:700;color:var(--color-primary);}
+  .rm-item h4{font-size:14.5px;font-weight:600;margin-bottom:6px;}
+  .rm-item p{font-size:13px;line-height:1.6;color:var(--color-fg-muted);}
+  .rm-item .rm-lbl{display:block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--color-fg);margin-bottom:4px;}
+  .rm-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+  .rm-tag{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--color-surface);color:var(--color-fg-muted);}
+  .rm-tag.ess{background:var(--color-fg);color:#fff;}
+  .rm-tag.imp{background:#FBE0F1;color:#A3006D;}
+  .rm-tag.des{background:var(--color-surface);color:var(--color-fg-muted);}
+  .rm-tag.mar{background:#DCEBFA;color:#0B4A86;}
+  .rm-ctl select,.rm-ctl textarea{width:100%;font-family:'Poppins',sans-serif;font-size:12.5px;padding:8px 10px;border:1px solid var(--color-border);border-radius:8px;background:#fff;color:var(--color-fg);}
+  .rm-ctl textarea{margin-top:8px;resize:vertical;min-height:56px;}
+  .rm-ctl select.st-atende{border-color:#1E9E5A;background:#E6F6EE;}
+  .rm-ctl select.st-parcial{border-color:#D9A100;background:#FFF6D9;}
+  .rm-ctl select.st-nao{border-color:#C93030;background:#FDE8E8;}
+  .rm-empty{padding:40px;text-align:center;color:var(--color-fg-muted);font-size:14px;border:1px dashed var(--color-border);border-radius:12px;}
+  .rm-nota{font-size:12.5px;color:var(--color-fg-muted);margin-top:18px;line-height:1.6;}
+  @media(max-width:1100px){.rm-kpis{grid-template-columns:repeat(2,1fr);}.rm-item{grid-template-columns:50px 1fr;}.rm-item .rm-c3,.rm-item .rm-ctl{grid-column:2;}}
 </style>
 </head>
 <body>
@@ -516,13 +558,14 @@
       <nav class="side-nav" id="tabNav">
         <button class="active" data-tab="1" title="A impulseup"><span class="num">01</span><span class="label-text">A impulseup</span></button>
         <button data-tab="2" title="Diagnóstico"><span class="num">02</span><span class="label-text">Diagnóstico</span></button>
-        <button data-tab="3" title="Demonstração"><span class="num">03</span><span class="label-text">Demonstração</span></button>
-        <button data-tab="4" title="Diferenciais impulseup"><span class="num">04</span><span class="label-text">Diferenciais impulseup</span></button>
-        <button data-tab="9" title="Teste guiado"><span class="num">05</span><span class="label-text">Teste guiado</span></button>
-        <button data-tab="5" title="Aprovação e plano de ação"><span class="num">06</span><span class="label-text">Aprovação e plano de ação</span></button>
-        <button data-tab="6" title="Processo de implementação"><span class="num">07</span><span class="label-text">Processo de implementação</span></button>
-        <button data-tab="7" title="Proposta comercial"><span class="num">08</span><span class="label-text">Proposta comercial</span></button>
-        <button data-tab="8" title="Próximos passos"><span class="num">09</span><span class="label-text">Próximos passos</span></button>
+        <button data-tab="10" title="Matriz de Requisitos"><span class="num">03</span><span class="label-text">Matriz de Requisitos</span></button>
+        <button data-tab="3" title="Demonstração"><span class="num">04</span><span class="label-text">Demonstração</span></button>
+        <button data-tab="4" title="Diferenciais impulseup"><span class="num">05</span><span class="label-text">Diferenciais impulseup</span></button>
+        <button data-tab="9" title="Teste guiado"><span class="num">06</span><span class="label-text">Teste guiado</span></button>
+        <button data-tab="5" title="Aprovação e plano de ação"><span class="num">07</span><span class="label-text">Aprovação e plano de ação</span></button>
+        <button data-tab="6" title="Processo de implementação"><span class="num">08</span><span class="label-text">Processo de implementação</span></button>
+        <button data-tab="7" title="Proposta comercial"><span class="num">09</span><span class="label-text">Proposta comercial</span></button>
+        <button data-tab="8" title="Próximos passos"><span class="num">10</span><span class="label-text">Próximos passos</span></button>
         <button type="button" id="exportExecHtmlBtn" class="export-exec-btn" title="Resumo executivo (HTML)">
           <i class="fa-regular fa-file-code"></i> <span class="label-text">Resumo executivo (HTML)</span>
         </button>
@@ -692,6 +735,29 @@
       <div class="timeline">
         <div class="tl-item"><span class="tl-dot"></span><span class="tl-date" contenteditable="true">A definir</span><span class="tl-desc">Cronograma construído junto com a OceanPact após a reunião de Conexão</span></div>
       </div>
+    </section>
+
+    <!-- ABA MATRIZ DE REQUISITOS (id interno tab-10, exibida como 03 entre Diagnóstico e Demonstração) -->
+    <section class="tab-panel" id="tab-10">
+      <h1 class="section-title">Matriz de Requisitos</h1>
+      <p class="section-sub">Os requisitos da OceanPact para o sistema de desempenho, organizados para guiar a reunião</p>
+      <div class="rm-kpis" id="rmKpis"></div>
+      <div class="rm-progress" id="rmProgress"></div>
+      <div class="rm-progress-legend" id="rmProgressLegend"></div>
+      <div class="rm-toolbar">
+        <input type="search" id="rmBusca" placeholder="Buscar por requisito, ID ou critério" aria-label="Buscar requisito">
+        <select id="rmFCat" aria-label="Categoria"></select>
+        <select id="rmFPrio" aria-label="Prioridade"><option value="">Toda prioridade</option><option>Essencial</option><option>Importante</option><option>Desejável</option></select>
+        <select id="rmFPub" aria-label="Público-alvo"><option value="">Todo público</option><option>Todos</option><option>Marítimo</option></select>
+        <select id="rmFSt" aria-label="Situação"><option value="">Toda situação</option><option>A validar</option><option>Atende</option><option>Atende parcialmente</option><option>Não atende</option></select>
+        <button type="button" id="rmSoEss">Só essenciais</button>
+        <button type="button" id="rmSoMar">Só marítimo</button>
+        <button type="button" id="rmCsv"><i class="fa-solid fa-download"></i> Exportar CSV</button>
+        <span class="rm-count" id="rmCount"></span>
+      </div>
+      <div id="rmLista"></div>
+      <p class="rm-nota">A situação e as observações de cada requisito ficam salvas neste navegador e servem de apoio à conversa. O registro oficial da avaliação é a matriz da OceanPact.</p>
+      <script type="application/json" id="reqMatrixData">[{"id": "R001", "publico": "Todos", "cat": "Gestão do ciclo", "req": "Configuração de ciclos", "criterio": "Criar ciclos com período, público, etapas, prazos e regras configuráveis, sem depender de customização do fornecedor.", "prio": "Essencial", "evid": "Demonstração de configuração de um ciclo de ponta a ponta."}, {"id": "R002", "publico": "Todos", "cat": "Gestão do ciclo", "req": "Múltiplos ciclos e públicos", "criterio": "Permitir ciclos simultâneos ou diferentes para públicos, empresas, unidades ou grupos, com regras e calendários próprios.", "prio": "Importante", "evid": "Demonstrar públicos distintos e ciclos em paralelo."}, {"id": "R003", "publico": "Todos", "cat": "Gestão do ciclo", "req": "Catálogo de ações", "criterio": "Permite vincular a seção de PDI ao LMS, sugerindo um catálogo de conteúdos/ações", "prio": "Desejável", "evid": "Mostrar vinculação da plataforma com o LMS"}, {"id": "R004", "publico": "Todos", "cat": "Gestão do ciclo", "req": "Calendário e etapas", "criterio": "Configurar etapas (ex.: autoavaliação, gestor, pares, calibração, feedback, PDI, devolutiva) em sequência ou em paralelo.", "prio": "Essencial", "evid": "Mostrar configuração e dependências entre etapas."}, {"id": "R005", "publico": "Todos", "cat": "Gestão do ciclo", "req": "Prorrogação individual de prazo", "criterio": "Permitir reabrir ou prorrogar etapa/ciclo somente para líderes ou pessoas previamente selecionados, mantendo o prazo original para os demais.", "prio": "Essencial", "evid": "Demonstrar seleção individual, registro do motivo e trilha de auditoria."}, {"id": "R006", "publico": "Todos", "cat": "Gestão do ciclo", "req": "Reabertura controlada", "criterio": "Permitir reabrir avaliação já concluída com permissão específica, justificativa obrigatória, registro de quem alterou e quando, e histórico da versão anterior.", "prio": "Essencial", "evid": "Demonstrar reabertura e comparação antes/depois."}, {"id": "R007", "publico": "Todos", "cat": "Gestão do ciclo", "req": "Lembretes e notificações", "criterio": "Enviar lembretes automáticos por etapa, com prazos, pendências e escalonamento configuráveis.", "prio": "Importante", "evid": "Demonstrar regras, canais e personalização das notificações."}, {"id": "R008", "publico": "Todos", "cat": "Gestão do ciclo", "req": "Acompanhamento de andamento", "criterio": "Exibir status do ciclo por pessoa, líder, área e etapa, incluindo pendências e atrasos conforme permissões.", "prio": "Essencial", "evid": "Demonstrar painel operacional e filtros."}, {"id": "R009", "publico": "Todos", "cat": "Gestão do ciclo", "req": "Ciclos extraordinários / avaliações avulsas", "criterio": "Permitir avaliações fora do ciclo oficial anual, vinculáveis ao histórico do colaborador e, quando definido, consideradas na nota final do ciclo anual.", "prio": "Essencial", "evid": "Demonstrar avaliação fora do ciclo, regra de elegibilidade e vínculo ao ciclo anual."}, {"id": "R010", "publico": "Todos", "cat": "Gestão do ciclo", "req": "Composição da nota anual", "criterio": "Permitir configurar como avaliações extraordinárias compõem a nota do ciclo oficial (peso, janela temporal, tipos elegíveis, aprovadores e regra de cálculo), sem alterar avaliações não elegíveis.", "prio": "Essencial", "evid": "Validar cálculo com exemplos e possibilidade de simular/explicar a nota final."}, {"id": "R011", "publico": "Todos", "cat": "Avaliações", "req": "Modelos de avaliação configuráveis", "criterio": "Criar formulários e escalas por público, cargo, nível ou ciclo, com questões, competências e instruções editáveis.", "prio": "Essencial", "evid": "Demonstrar criação/alteração sem projeto de desenvolvimento."}, {"id": "R012", "publico": "Todos", "cat": "Avaliações", "req": "Delegação de avaliador", "criterio": "Permitir que o gestor oficial delegue a outro gestor a realização da avaliação do colaborador.", "prio": "Importante", "evid": "Demonstrar processo de delegação"}, {"id": "R013", "publico": "Todos", "cat": "Avaliações", "req": "Tipos de avaliador", "criterio": "Suportar autoavaliação, avaliação do gestor, pares, subordinados e outros públicos definidos pela empresa.", "prio": "Importante", "evid": "Demonstrar seleção de avaliadores e regras por tipo."}, {"id": "R014", "publico": "Todos", "cat": "Avaliações", "req": "Avaliação 180°/360°", "criterio": "Permitir configurar modelos 180° e 360°, quantidade/regras de avaliadores e consolidação de respostas.", "prio": "Importante", "evid": "Demonstrar uma avaliação 360° completa e anonimização, quando aplicável."}, {"id": "R015", "publico": "Todos", "cat": "Avaliações", "req": "Competências e comportamentos", "criterio": "Manter catálogo de competências, níveis esperados e descrições comportamentais, reutilizável em diferentes instrumentos.", "prio": "Essencial", "evid": "Demonstrar gestão do catálogo e associação a formulários."}, {"id": "R016", "publico": "Todos", "cat": "Avaliações", "req": "Metas e resultados", "criterio": "Registrar metas/objetivos, indicadores, pesos, resultados e evidências, com possibilidade de acompanhar evolução durante o período.", "prio": "Importante", "evid": "Demonstrar definição, atualização e fechamento de metas."}, {"id": "R017", "publico": "Todos", "cat": "Avaliações", "req": "Escalas e critérios de nota", "criterio": "Configurar escalas (numéricas, descritivas ou ambas), âncoras de comportamento e regras de conversão/consolidação.", "prio": "Essencial", "evid": "Demonstrar interpretação da escala e cálculo da nota."}, {"id": "R018", "publico": "Todos", "cat": "Avaliações", "req": "Comentários e evidências", "criterio": "Permitir comentários por competência/meta, anexar ou referenciar evidências e definir campos obrigatórios.", "prio": "Importante", "evid": "Demonstrar comentários estruturados e anexos/evidências."}, {"id": "R019", "publico": "Marítimo", "cat": "Avaliações", "req": "Rascunho e salvamento automático", "criterio": "Salva informações automaticamente mesmo em realidades onde há instabilidade na conexão.", "prio": "Importante", "evid": "Demonstrar retomada de avaliação não submetida após queda de conexão."}, {"id": "R020", "publico": "Todos", "cat": "Avaliações", "req": "Rascunho e salvamento automático", "criterio": "Permitir salvar parcialmente, retomar depois e evitar perda de respostas em caso de interrupção.", "prio": "Importante", "evid": "Demonstrar retomada de avaliação não submetida."}, {"id": "R021", "publico": "Todos", "cat": "Avaliações", "req": "Edição após envio", "criterio": "Controlar se e quando respostas podem ser editadas após envio, com autorização e trilha de alterações.", "prio": "Essencial", "evid": "Demonstrar permissão, justificativa e histórico da edição."}, {"id": "R022", "publico": "Todos", "cat": "Histórico e dados", "req": "Histórico de avaliações", "criterio": "Consultar histórico de avaliações anteriores por colaborador, incluindo ciclos, notas, competências, comentários e metas conforme perfil de acesso.", "prio": "Essencial", "evid": "Demonstrar visão longitudinal e controle de acesso a comentários."}, {"id": "R023", "publico": "Todos", "cat": "Histórico e dados", "req": "Comparação entre ciclos", "criterio": "Comparar resultados de ciclos ao longo do tempo, considerando alterações de formulário, escala, cargo ou estrutura.", "prio": "Importante", "evid": "Demonstrar comparação e como trata mudanças metodológicas."}, {"id": "R024", "publico": "Todos", "cat": "Histórico e dados", "req": "Registro de mudanças", "criterio": "Manter trilha de auditoria de alterações em notas, respostas, prazos, configurações, avaliadores e permissões.", "prio": "Essencial", "evid": "Exibir log com usuário, data/hora, ação e valores anteriores/novos."}, {"id": "R025", "publico": "Todos", "cat": "Histórico e dados", "req": "Exportação de dados", "criterio": "Exportar dados e relatórios em formatos usuais (ex.: XLSX/CSV/PDF), com filtros e respeitando permissões.", "prio": "Importante", "evid": "Demonstrar exportação e campos disponíveis."}, {"id": "R026", "publico": "Todos", "cat": "Calibração", "req": "Reuniões de calibração", "criterio": "Apoiar discussão e calibração de resultados por comitê, liderança, área ou população selecionada.", "prio": "Importante", "evid": "Demonstrar fluxo, participantes e registro das decisões."}, {"id": "R027", "publico": "Todos", "cat": "Calibração", "req": "Matriz de desempenho e potencial", "criterio": "Disponibilizar matriz configurável (ex.: desempenho × potencial), critérios, posicionamento e visões por população.", "prio": "Desejável", "evid": "Demonstrar matriz, regras de posicionamento e filtros."}, {"id": "R028", "publico": "Todos", "cat": "Calibração", "req": "Ajuste de notas com justificativa", "criterio": "Permitir ajustes após calibração com justificativa, aprovadores e preservação da nota original.", "prio": "Essencial", "evid": "Demonstrar aprovação e rastreabilidade de ajustes."}, {"id": "R029", "publico": "Todos", "cat": "Calibração", "req": "Distribuição e consistência", "criterio": "Analisar distribuição de notas por unidade, gestor e população para apoiar consistência, sem impor distribuição forçada.", "prio": "Importante", "evid": "Demonstrar análise e deixar claro se existe forced ranking."}, {"id": "R030", "publico": "Todos", "cat": "Desenvolvimento", "req": "Plano de desenvolvimento individual", "criterio": "Criar PDI a partir da avaliação, com ações, prazos, responsáveis e acompanhamento de progresso.", "prio": "Importante", "evid": "Demonstrar conexão entre resultado, ação de desenvolvimento e acompanhamento."}, {"id": "R031", "publico": "Todos", "cat": "Desenvolvimento", "req": "Recomendações de desenvolvimento", "criterio": "Relacionar lacunas de competências a conteúdos, programas, mentoria ou ações de desenvolvimento.", "prio": "Desejável", "evid": "Demonstrar recomendações e configuração do catálogo."}, {"id": "R032", "publico": "Todos", "cat": "Desenvolvimento", "req": "Registro de conversas de feedback", "criterio": "Registrar realização de conversas de feedback/devolutiva e próximos passos, com acesso restrito.", "prio": "Importante", "evid": "Demonstrar registro e permissões de visualização."}, {"id": "R033", "publico": "Todos", "cat": "Desenvolvimento", "req": "Acompanhamento contínuo", "criterio": "Permitir check-ins e feedbacks contínuos entre ciclos, com opção de aproveitar informações na avaliação formal.", "prio": "Importante", "evid": "Demonstrar check-in e regra de uso no ciclo oficial."}, {"id": "R034", "publico": "Todos", "cat": "Relatórios e analytics", "req": "Painéis para RH", "criterio": "Disponibilizar indicadores de adesão, conclusão, atrasos, notas e distribuição, com filtros e exportação.", "prio": "Essencial", "evid": "Demonstrar painel de RH e atualização dos dados."}, {"id": "R035", "publico": "Todos", "cat": "Relatórios e analytics", "req": "Visões para líderes", "criterio": "Disponibilizar visão de progresso e resultados da equipe conforme hierarquia e permissões configuradas.", "prio": "Essencial", "evid": "Demonstrar experiência do gestor e restrições de acesso."}, {"id": "R036", "publico": "Todos", "cat": "Relatórios e analytics", "req": "Relatórios configuráveis", "criterio": "Permitir criar/filtrar relatórios por ciclo, unidade, cargo, gestor, competência e outros campos relevantes.", "prio": "Importante", "evid": "Demonstrar criação de relatório sem intervenção técnica."}, {"id": "R037", "publico": "Todos", "cat": "Experiência e acesso", "req": "Usabilidade e acessibilidade", "criterio": "Interface intuitiva, responsiva e acessível, com linguagem clara e compatibilidade com diretrizes de acessibilidade.", "prio": "Importante", "evid": "Realizar teste com usuários e verificar navegação por teclado/leitor de tela."}, {"id": "R038", "publico": "Marítimo", "cat": "Experiência e acesso", "req": "Acesso móvel", "criterio": "Permitir concluir avaliações e acompanhar pendências em dispositivos móveis, no navegador ou aplicativo.", "prio": "Essencial", "evid": "Demonstrar principais fluxos em celular."}, {"id": "R039", "publico": "Todos", "cat": "Experiência e acesso", "req": "Idioma e fuso horário", "criterio": "Suportar idioma(s), formatos de data e fuso horário necessários para os públicos da companhia.", "prio": "Importante", "evid": "Demonstrar configurações disponíveis."}, {"id": "R040", "publico": "Todos", "cat": "Experiência e acesso", "req": "Delegação e substituição", "criterio": "Permitir delegação temporária ou substituição de líder/avaliador, com período, escopo e auditoria.", "prio": "Importante", "evid": "Demonstrar substituição durante ausência e limites da delegação."}, {"id": "R041", "publico": "Todos", "cat": "Segurança e privacidade", "req": "Perfis e permissões", "criterio": "Configurar acesso por papel e escopo (RH, líder, colaborador, comitê), limitando dados e etapas visíveis.", "prio": "Essencial", "evid": "Testar cenários com diferentes perfis e conferir acesso a comentários/notas."}, {"id": "R042", "publico": "Todos", "cat": "Segurança e privacidade", "req": "Anonimato de avaliações", "criterio": "Configurar anonimato de respostas de pares/subordinados, inclusive regras de quantidade mínima para exibição.", "prio": "Importante", "evid": "Demonstrar limites de anonimato e exceções."}, {"id": "R043", "publico": "Todos", "cat": "Segurança e privacidade", "req": "Proteção de dados e retenção", "criterio": "Oferecer controles de retenção, descarte, acesso e tratamento de dados pessoais compatíveis com as regras aplicáveis da empresa.", "prio": "Essencial", "evid": "Solicitar documentação, responsabilidades, locais de processamento e evidências de controles."}, {"id": "R044", "publico": "Todos", "cat": "Segurança e privacidade", "req": "Autenticação e gestão de acesso", "criterio": "Suportar autenticação corporativa (ex.: SSO), gestão de usuários e, quando disponível, autenticação multifator.", "prio": "Essencial", "evid": "Demonstrar integração com identidade corporativa e desativação de usuários."}, {"id": "R045", "publico": "Todos", "cat": "Segurança e privacidade", "req": "Criptografia e segurança", "criterio": "Informar controles de criptografia em trânsito e em repouso, gestão de vulnerabilidades, backups e resposta a incidentes.", "prio": "Essencial", "evid": "Solicitar documentação técnica e relatórios/certificações aplicáveis."}, {"id": "R046", "publico": "Todos", "cat": "Integrações e tecnologia", "req": "Integração com RHIS/folha", "criterio": "Integrar dados de pessoas, estrutura, cargos e liderança com o sistema fonte, evitando cadastro duplicado.", "prio": "Essencial", "evid": "Demonstrar fluxo, frequência, tratamento de erros e reconciliação."}, {"id": "R047", "publico": "Todos", "cat": "Integrações e tecnologia", "req": "API e integração de dados", "criterio": "Disponibilizar APIs ou mecanismos seguros para integração e extração de dados, com documentação e controle de acesso.", "prio": "Importante", "evid": "Solicitar documentação de API e demonstrar caso de uso."}, {"id": "R048", "publico": "Todos", "cat": "Integrações e tecnologia", "req": "Provisionamento e desligamento", "criterio": "Atualizar entradas, movimentações e desligamentos, preservando histórico e aplicando as regras de acesso.", "prio": "Essencial", "evid": "Demonstrar eventos de admissão, transferência e desligamento."}, {"id": "R049", "publico": "Todos", "cat": "Implementação e suporte", "req": "Configuração sem fornecedor", "criterio": "Permitir que administradores autorizados ajustem formulários, ciclos, fluxos e relatórios sem desenvolvimento pago recorrente.", "prio": "Importante", "evid": "Distinguir configuração disponível ao cliente de customização contratada."}, {"id": "R050", "publico": "Todos", "cat": "Implementação e suporte", "req": "Implantação e migração", "criterio": "Oferecer plano de implantação, migração de dados históricos, testes, treinamento e critérios de aceite.", "prio": "Importante", "evid": "Solicitar cronograma, responsabilidades, premissas e custos."}, {"id": "R051", "publico": "Todos", "cat": "Implementação e suporte", "req": "Suporte e níveis de serviço", "criterio": "Definir canais, horários, idioma, severidades, tempos de resposta/resolução e escalonamento.", "prio": "Importante", "evid": "Solicitar SLA contratual e indicadores de atendimento."}, {"id": "R052", "publico": "Todos", "cat": "Implementação e suporte", "req": "Disponibilidade e continuidade", "criterio": "Informar disponibilidade, monitoramento, recuperação de desastre, backup e objetivos de recuperação.", "prio": "Importante", "evid": "Solicitar indicadores e documentação de continuidade."}, {"id": "R053", "publico": "Todos", "cat": "Comercial e governança", "req": "Licenciamento e custos totais", "criterio": "Detalhar custos de licenças, implantação, integrações, suporte, armazenamento, usuários adicionais e reajustes.", "prio": "Essencial", "evid": "Solicitar proposta com TCO em horizonte comparável."}, {"id": "R054", "publico": "Todos", "cat": "Comercial e governança", "req": "Roadmap e evolução", "criterio": "Apresentar roadmap, política de atualização, comunicação de mudanças e tratamento de funcionalidades descontinuadas.", "prio": "Desejável", "evid": "Solicitar roadmap e modelo de gestão de mudanças."}, {"id": "R055", "publico": "Marítimo", "cat": "Integrações e tecnologia", "req": "API e integração de dados", "criterio": "Integração com a API do Blue Opex (sistema de gestão utilizado pelo marítimo).", "prio": "Essencial", "evid": "Solicitar documentação de API e demonstrar caso de uso."}]</script>
     </section>
 
     <!-- ABA 3 — DEMONSTRAÇÃO -->
@@ -956,6 +1022,101 @@
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
     });
   });
+
+
+  // ---------- MATRIZ DE REQUISITOS ----------
+  (function initMatrizRequisitos(){
+    const el = document.getElementById('reqMatrixData');
+    const lista = document.getElementById('rmLista');
+    if (!el || !lista) return;
+    let DATA = [];
+    try { DATA = JSON.parse(el.textContent); } catch (e) { return; }
+    const KEY = 'iupMatrizReqOceanPact';
+    let estado = {};
+    try { estado = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { estado = {}; }
+    function salvar(){ try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch (e) {} }
+    const ST = ['A validar','Atende','Atende parcialmente','Não atende'];
+    const stClass = {'Atende':'st-atende','Atende parcialmente':'st-parcial','Não atende':'st-nao'};
+    const prioClass = {'Essencial':'ess','Importante':'imp','Desejável':'des'};
+    const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const cats = [...new Set(DATA.map(d => d.cat))];
+    const $ = id => document.getElementById(id);
+    $('rmFCat').innerHTML = '<option value="">Toda categoria</option>' + cats.map(c => '<option>' + esc(c) + '</option>').join('');
+    const getSt = id => (estado[id] && estado[id].st) || 'A validar';
+
+    function kpis(){
+      const n = p => DATA.filter(d => d.prio === p).length;
+      const mar = DATA.filter(d => d.publico === 'Marítimo').length;
+      $('rmKpis').innerHTML =
+        '<div class="rm-kpi"><b>' + DATA.length + '</b><span>Requisitos</span></div>' +
+        '<div class="rm-kpi hl"><b>' + n('Essencial') + '</b><span>Essenciais</span></div>' +
+        '<div class="rm-kpi"><b>' + n('Importante') + '</b><span>Importantes</span></div>' +
+        '<div class="rm-kpi"><b>' + n('Desejável') + '</b><span>Desejáveis</span></div>' +
+        '<div class="rm-kpi"><b>' + mar + '</b><span>Específicos do marítimo</span></div>';
+    }
+    function progresso(){
+      const c = {'A validar':0,'Atende':0,'Atende parcialmente':0,'Não atende':0};
+      DATA.forEach(d => c[getSt(d.id)]++);
+      const cor = {'Atende':'#1E9E5A','Atende parcialmente':'#D9A100','Não atende':'#C93030','A validar':'#E0E0E0'};
+      $('rmProgress').innerHTML = ['Atende','Atende parcialmente','Não atende','A validar'].map(k => '<i style="width:' + (c[k]/DATA.length*100) + '%;background:' + cor[k] + '"></i>').join('');
+      $('rmProgressLegend').textContent = c['Atende'] + ' atendem, ' + c['Atende parcialmente'] + ' parcialmente, ' + c['Não atende'] + ' não atendem, ' + c['A validar'] + ' a validar';
+    }
+    function item(d){
+      const st = getSt(d.id);
+      const obs = (estado[d.id] && estado[d.id].obs) || '';
+      return '<div class="rm-item" data-id="' + esc(d.id) + '">' +
+        '<div class="rm-id">' + esc(d.id) + '</div>' +
+        '<div><div class="rm-tags"><span class="rm-tag ' + (prioClass[d.prio]||'') + '">' + esc(d.prio) + '</span>' +
+          (d.publico === 'Marítimo' ? '<span class="rm-tag mar">Marítimo</span>' : '') + '</div>' +
+          '<h4>' + esc(d.req) + '</h4><p>' + esc(d.criterio) + '</p></div>' +
+        '<div class="rm-c3"><span class="rm-lbl">O que demonstrar</span><p>' + esc(d.evid) + '</p></div>' +
+        '<div class="rm-ctl"><select data-st="' + esc(d.id) + '" class="' + (stClass[st]||'') + '" aria-label="Situação de ' + esc(d.id) + '">' +
+          ST.map(s => '<option' + (s === st ? ' selected' : '') + '>' + s + '</option>').join('') + '</select>' +
+          '<textarea data-obs="' + esc(d.id) + '" placeholder="Observações da reunião">' + esc(obs) + '</textarea></div>' +
+        '</div>';
+    }
+    function render(){
+      const q = norm($('rmBusca').value), fc = $('rmFCat').value, fp = $('rmFPrio').value, fb = $('rmFPub').value, fs = $('rmFSt').value;
+      const abertos = new Set([...lista.querySelectorAll('details[open]')].map(x => x.dataset.cat));
+      const filtrados = DATA.filter(d =>
+        (!fc || d.cat === fc) && (!fp || d.prio === fp) && (!fb || d.publico === fb) && (!fs || getSt(d.id) === fs) &&
+        (!q || norm([d.id,d.req,d.criterio,d.evid,d.cat].join(' ')).includes(q)));
+      const filtrando = !!(q || fc || fp || fb || fs);
+      $('rmCount').textContent = filtrados.length + ' de ' + DATA.length + ' requisitos';
+      if (!filtrados.length){ lista.innerHTML = '<div class="rm-empty">Nenhum requisito com esses filtros.</div>'; return; }
+      lista.innerHTML = cats.map(c => {
+        const its = filtrados.filter(d => d.cat === c);
+        if (!its.length) return '';
+        const aberto = filtrando || abertos.has(c) || (!abertos.size && c === cats[0]);
+        return '<details class="rm-cat" data-cat="' + esc(c) + '"' + (aberto ? ' open' : '') + '><summary><i class="fa-solid fa-chevron-right"></i>' + esc(c) +
+          '<span class="rm-cat-n">' + its.length + (its.length === 1 ? ' requisito' : ' requisitos') + '</span></summary>' + its.map(item).join('') + '</details>';
+      }).join('');
+    }
+    lista.addEventListener('change', e => {
+      const id = e.target.dataset.st; if (!id) return;
+      estado[id] = Object.assign({}, estado[id], {st: e.target.value}); salvar();
+      e.target.className = stClass[e.target.value] || '';
+      progresso();
+      if ($('rmFSt').value) render();
+    });
+    lista.addEventListener('input', e => {
+      const id = e.target.dataset.obs; if (!id) return;
+      estado[id] = Object.assign({}, estado[id], {obs: e.target.value}); salvar();
+    });
+    ['rmBusca','rmFCat','rmFPrio','rmFPub','rmFSt'].forEach(id => $(id).addEventListener(id === 'rmBusca' ? 'input' : 'change', render));
+    $('rmSoEss').addEventListener('click', e => { const on = $('rmFPrio').value === 'Essencial'; $('rmFPrio').value = on ? '' : 'Essencial'; e.currentTarget.classList.toggle('on', !on); render(); });
+    $('rmSoMar').addEventListener('click', e => { const on = $('rmFPub').value === 'Marítimo'; $('rmFPub').value = on ? '' : 'Marítimo'; e.currentTarget.classList.toggle('on', !on); render(); });
+    $('rmCsv').addEventListener('click', () => {
+      const q = v => '"' + String(v == null ? '' : v).replace(/"/g,'""') + '"';
+      const linhas = [['ID','Público-alvo','Categoria','Requisito','Critério de aceite','Prioridade','O que demonstrar','Situação','Observações'].map(q).join(';')]
+        .concat(DATA.map(d => [d.id,d.publico,d.cat,d.req,d.criterio,d.prio,d.evid,getSt(d.id),(estado[d.id]&&estado[d.id].obs)||''].map(q).join(';')));
+      const blob = new Blob(['\ufeff' + linhas.join('\n')], {type:'text/csv;charset=utf-8'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'matriz-de-requisitos-oceanpact.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+    kpis(); progresso(); render();
+  })();
 
   // ---------- ABA TESTE GUIADO (deck em iframe autônomo, carregado sob demanda) ----------
   (function initTesteGuiado(){
