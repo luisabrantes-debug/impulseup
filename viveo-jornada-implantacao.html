@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,15 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root, [data-theme="dark"] {
-    --bg:#0C0C0C; --bg-alt:#1A1A1A; --fg:#FFFFFF; --muted:#9A9A9A; --border:#333333;
-    --primary:#CC0088; --primary-hover:#FF1FA0; --on-phase:#0C0C0C;
-    --p1:#CC0088; --p2:#666666; --p3:#448ACA; --p4:#F69E46; --p5:#5CB85C; --p6:#A78BFA;
-    --hatch: rgba(255,255,255,.10);
-  }
-  [data-theme="light"] {
+  :root {
     --bg:#FFFFFF; --bg-alt:#F4F2EF; --fg:#0C0C0C; --muted:#666666; --border:#E0E0E0;
     --primary:#CC0088; --primary-hover:#A3006D; --on-phase:#0C0C0C;
+    --p1:#CC0088; --p2:#666666; --p3:#448ACA; --p4:#F69E46; --p5:#5CB85C; --p6:#A78BFA;
     --hatch: rgba(0,0,0,.08);
   }
   * { box-sizing:border-box; }
@@ -135,7 +130,6 @@
       <svg viewBox="0 0 100 55" aria-hidden="true"><polyline points="8,50 50,5 92,50" fill="none" stroke="#CC0088" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>impulseup</span><span class="x">×</span><span>Viveo</span>
     </div>
-    <button class="tgl" id="tgl" type="button" aria-label="Alternar tema claro e escuro">Tema claro / escuro</button>
   </header>
 
   <section class="alert" role="alert" aria-label="Alerta de data crítica">
@@ -319,13 +313,6 @@
     if(r>1) el.textContent='faltam '+r+' dias'; else if(r===1) el.textContent='falta 1 dia'; else if(r===0) el.textContent='é hoje'; else el.style.display='none';
   })();
 
-  var root=document.documentElement;
-  try{ var sv=localStorage.getItem('iup-theme'); if(sv) root.setAttribute('data-theme',sv); }catch(e){}
-  document.getElementById('tgl').onclick=function(){
-    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
-    root.setAttribute('data-theme',n);
-    try{ localStorage.setItem('iup-theme',n); }catch(e){}
-  };
 })();
 </script>
 </body>
