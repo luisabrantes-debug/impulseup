@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jornada de implantação Viveo × impulseup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="dark"] {
+    --bg:#0C0C0C; --bg-alt:#1A1A1A; --fg:#FFFFFF; --muted:#9A9A9A; --border:#333333;
+    --primary:#CC0088; --primary-hover:#FF1FA0; --on-phase:#0C0C0C;
+    --p1:#CC0088; --p2:#666666; --p3:#448ACA; --p4:#F69E46; --p5:#5CB85C; --p6:#A78BFA;
+    --hatch: rgba(255,255,255,.10);
+  }
+  [data-theme="light"] {
+    --bg:#FFFFFF; --bg-alt:#F4F2EF; --fg:#0C0C0C; --muted:#666666; --border:#E0E0E0;
+    --primary:#CC0088; --primary-hover:#A3006D; --on-phase:#0C0C0C;
+    --hatch: rgba(0,0,0,.08);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:'Poppins',sans-serif; font-weight:400; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1360px; margin:0 auto; padding:28px 32px 64px; }
+  header.top { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:40px; }
+  .brand { display:flex; align-items:center; gap:14px; font-weight:700; font-size:20px; letter-spacing:-.01em; }
+  .brand svg { width:34px; height:20px; }
+  .brand .x { color:var(--muted); font-weight:300; }
+  .tgl { min-height:44px; padding:0 16px; background:transparent; color:var(--fg); border:1px solid var(--border); border-radius:6px; font:600 13px 'Poppins',sans-serif; cursor:pointer; transition:border-color 200ms ease, box-shadow 200ms ease; }
+  .tgl:hover { border-color:var(--primary); box-shadow:0 0 8px rgba(204,0,136,.25); }
+  .tgl:focus-visible, .nav button:focus-visible, .scroller:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
+
+  .alert { background:#CC0088; color:#fff; border-radius:10px; padding:22px 26px; margin:0 0 40px; box-shadow:0 0 28px rgba(204,0,136,.35); display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:26px; align-items:center; }
+  .a-main { display:flex; gap:16px; align-items:flex-start; min-width:0; }
+  .a-ico { flex:0 0 46px; height:46px; border-radius:50%; background:rgba(255,255,255,.18); display:grid; place-items:center; }
+  .a-tag { font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; opacity:.92; }
+  .a-tag #cd { background:#fff; color:#CC0088; padding:2px 10px; border-radius:99px; margin-left:8px; letter-spacing:.04em; }
+  .a-t { font-size:clamp(20px,2.4vw,28px); font-weight:800; line-height:1.2; letter-spacing:-.01em; margin:4px 0 6px; }
+  .alert p { margin:0; font-size:13.5px; line-height:1.55; color:#fff; }
+  .a-chain { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+  .a-chain li { background:rgba(0,0,0,.22); border-radius:8px; padding:10px 10px 10px 12px; min-width:0; }
+  .a-chain li.end { background:#fff; color:#0C0C0C; }
+  .a-chain b { display:block; font-size:18px; font-weight:800; line-height:1.2; }
+  .a-chain li.end b { color:#CC0088; }
+  .a-chain span { display:block; font-size:11.5px; line-height:1.35; margin-top:2px; }
+  @media (max-width:980px) { .alert { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:520px) { .a-chain { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+  .hero h1 { margin:0 0 12px; font-weight:800; font-size:clamp(30px,4.4vw,52px); line-height:1.1; letter-spacing:-.02em; }
+  .hero h1 em { font-style:normal; color:var(--primary); }
+  .hero p { margin:0; max-width:780px; color:var(--muted); font-size:16px; }
+  .flag { display:inline-block; margin-top:18px; padding:6px 14px; border:1px solid var(--border); border-radius:99px; font-size:12px; font-weight:500; color:var(--muted); }
+  .flag b { color:var(--primary); font-weight:600; }
+
+  .kpis { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin:36px 0 52px; }
+  .kpi { background:var(--bg-alt); border:1px solid var(--border); border-radius:8px; padding:18px 18px 16px; border-top:3px solid var(--c); }
+  .kpi .v { font-size:28px; font-weight:800; letter-spacing:-.02em; line-height:1.15; color:var(--fg); }
+  .kpi .l { font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.45; }
+
+  h2.sec { font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--primary); margin:0 0 6px; }
+  h3.sub { font-size:24px; font-weight:700; margin:0 0 22px; letter-spacing:-.01em; }
+
+  .mapbox { background:var(--bg-alt); border:1px solid var(--border); border-radius:10px; padding:20px 24px; overflow-x:auto; margin-bottom:56px; }
+  .map { position:relative; min-width:980px; height:230px; }
+  .axis { position:absolute; left:0; right:0; top:104px; height:40px; }
+  .seg { position:absolute; top:0; height:40px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--on-phase); background:var(--c); white-space:nowrap; overflow:hidden; }
+  .seg.rec { background:repeating-linear-gradient(135deg,var(--hatch) 0 6px,transparent 6px 12px); color:var(--muted); border:1px dashed var(--border); font-weight:600; }
+  .seg:first-child { border-radius:6px 0 0 6px; }
+  .seg.last { border-radius:0 6px 6px 0; }
+  .month { position:absolute; top:156px; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; padding-left:6px; border-left:1px solid var(--border); height:20px; }
+  .ms { position:absolute; top:0; transform:translateX(-50%); width:150px; text-align:center; }
+  .ms.up { top:0; height:104px; }
+  .ms.down { top:144px; height:86px; }
+  .ms .pin { position:absolute; left:50%; width:2px; background:var(--fg); opacity:.55; transform:translateX(-50%); }
+  .ms.up .pin { top:44px; bottom:0; }
+  .ms.down .pin { top:0; height:26px; }
+  .ms .dot { position:absolute; left:50%; width:12px; height:12px; border-radius:50%; background:var(--primary); border:2px solid var(--bg-alt); transform:translateX(-50%); box-shadow:0 0 0 2px var(--primary); }
+  .ms.up .dot { top:36px; } .ms.down .dot { top:20px; }
+  .ms .t { position:absolute; left:0; right:0; font-size:12px; font-weight:700; line-height:1.3; }
+  .ms .t small { display:block; font-weight:400; color:var(--muted); font-size:11px; }
+  .ms.up .t { top:0; } .ms.down .t { top:38px; }
+  .today { position:absolute; left:0; top:92px; height:64px; width:2px; background:var(--primary); }
+  .today span { position:absolute; left:6px; top:-2px; font-size:10.5px; font-weight:700; color:var(--primary); white-space:nowrap; }
+
+  .navrow { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:6px; }
+  .nav { display:flex; gap:8px; }
+  .nav button { width:44px; height:44px; border-radius:6px; border:1px solid var(--border); background:var(--bg-alt); color:var(--fg); cursor:pointer; display:grid; place-items:center; transition:border-color 200ms ease, box-shadow 200ms ease; }
+  .nav button:hover { border-color:var(--primary); box-shadow:0 0 8px rgba(204,0,136,.25); }
+  .scroller { display:flex; gap:0; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:18px; margin:0 -4px; }
+  .col { flex:0 0 322px; min-width:0; scroll-snap-align:start; padding:0 4px; }
+  .col.narrow { flex-basis:250px; }
+  .chev { clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%); background:var(--c); color:var(--on-phase); padding:14px 34px 14px 38px; min-height:84px; }
+  .col:first-child .chev { clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%); padding-left:20px; border-radius:8px 0 0 8px; }
+  .chev .n { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.8; }
+  .chev .nm { font-size:17px; font-weight:800; line-height:1.2; letter-spacing:-.01em; }
+  .chev .rg { font-size:12px; font-weight:600; opacity:.9; }
+  .steps { list-style:none; margin:16px 0 0; padding:0 8px 0 18px; position:relative; }
+  .steps::before { content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:var(--c); opacity:.5; }
+  .step { position:relative; background:var(--bg-alt); border:1px solid var(--border); border-radius:8px; padding:12px 14px; margin-bottom:12px; transition:border-color 200ms ease, box-shadow 200ms ease; }
+  .step::before { content:""; position:absolute; left:-18px; top:18px; width:12px; height:12px; border-radius:50%; background:var(--bg); border:3px solid var(--c); }
+  .step:hover { border-color:var(--c); box-shadow:0 0 8px rgba(255,255,255,.06); }
+  .step.marco { border-color:var(--c); border-width:2px; }
+  .step.marco::before { background:var(--c); width:16px; height:16px; left:-20px; top:16px; border-radius:3px; transform:rotate(45deg); border:0; }
+  .step.feito::before { background:var(--c); }
+  .dt { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
+  .dt .d { font-size:12.5px; font-weight:700; color:var(--c); }
+  .badge { font-size:10.5px; font-weight:600; padding:1px 8px; border-radius:99px; border:1px solid var(--border); color:var(--muted); }
+  .badge.cli { border-color:var(--c); color:var(--c); }
+  .badge.ok { background:var(--c); border-color:var(--c); color:var(--on-phase); }
+  .step h4 { margin:0; font-size:14px; font-weight:600; line-height:1.4; }
+  .step p { margin:4px 0 0; font-size:12.5px; color:var(--muted); line-height:1.5; }
+  .step .who { margin-top:6px; font-size:11.5px; font-weight:500; }
+  .step.pausa { border-style:dashed; background:repeating-linear-gradient(135deg,var(--hatch) 0 6px,transparent 6px 12px); }
+
+  .prem { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:40px; }
+  .pc { background:var(--bg-alt); border:1px solid var(--border); border-radius:8px; padding:18px; transition:border-color 200ms ease, box-shadow 200ms ease; }
+  .pc:hover { border-color:var(--primary); box-shadow:0 0 8px rgba(204,0,136,.2); }
+  .pc h5 { margin:0 0 6px; font-size:14px; font-weight:700; color:var(--fg); }
+  .pc p { margin:0; font-size:12.5px; color:var(--muted); line-height:1.55; }
+  .pc .tag { display:inline-block; margin-bottom:10px; font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--primary); }
+
+  footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+
+  @media (min-width:1200px) { .col { flex-basis:262px; } .col.narrow { flex-basis:196px; } .chev { padding-right:30px; } }
+  @media (max-width:1100px) { .kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } .prem { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:640px) { .wrap { padding:20px 16px 48px; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .prem { grid-template-columns:minmax(0,1fr); } .col { flex-basis:290px; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 100 55" aria-hidden="true"><polyline points="8,50 50,5 92,50" fill="none" stroke="#CC0088" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>impulseup</span><span class="x">×</span><span>Viveo</span>
+    </div>
+    <button class="tgl" id="tgl" type="button" aria-label="Alternar tema claro e escuro">Tema claro / escuro</button>
+  </header>
+
+  <section class="alert" role="alert" aria-label="Alerta de data crítica">
+    <div class="a-main">
+      <div class="a-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div>
+        <div class="a-tag">Data crítica <span id="cd"></span></div>
+        <div class="a-t">A assinatura precisa acontecer em 18/12</div>
+        <p>Depois dessa data a Viveo entra em recesso coletivo até 04/01. Sem contrato assinado, a implantação não começa em janeiro, o lançamento de 15/02 escorrega e a AD não entrega resultados em março. Como Compras e TI podem levar semanas, o fluxo deles abre em paralelo desde já.</p>
+      </div>
+    </div>
+    <ol class="a-chain">
+      <li><b>04/12</b><span>Reunião de validação e valor-alvo</span></li>
+      <li><b>09/12</b><span>Diretoria aprova o budget</span></li>
+      <li><b>16/12</b><span>Compras e Jurídico validam a minuta</span></li>
+      <li class="end"><b>18/12</b><span>Contrato assinado</span></li>
+    </ol>
+  </section>
+
+  <section class="hero">
+    <h1>Da assinatura aos <em>resultados da AD</em> em março</h1>
+    <p>Jornada de implantação da Avaliação de Desempenho da Viveo: contrato assinado em 18/12, implantação em 30 dias a partir de 05/01, avaliação no ar em 15/02 com cerca de 1,5 mês de respostas e resultados à diretoria em março.</p>
+    <span class="flag">Cronograma <b>preliminar</b> · atualizado em 02/12/2026 após a reunião · a validar com a Viveo em 04/12</span>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section>
+    <h2 class="sec">Visão geral</h2>
+    <h3 class="sub">Mapa da jornada, de hoje a março</h3>
+    <div class="mapbox"><div class="map" id="map" role="img" aria-label="Linha do tempo proporcional de 02/12/2026 a 10/04/2027 com as fases e os marcos"></div></div>
+  </section>
+
+  <section>
+    <div class="navrow">
+      <div>
+        <h2 class="sec">Passo a passo</h2>
+        <h3 class="sub" style="margin-bottom:12px">Cada fase, com datas, responsáveis e entregas</h3>
+      </div>
+      <div class="nav">
+        <button type="button" id="prev" aria-label="Fase anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button type="button" id="next" aria-label="Próxima fase"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+    <div class="scroller" id="scroller" tabindex="0" aria-label="Fases da jornada, role para o lado"></div>
+  </section>
+
+  <section>
+    <h2 class="sec" style="margin-top:36px">Premissas e pontos de atenção</h2>
+    <div class="prem">
+      <div class="pc"><span class="tag">Escopo</span><h5>Fase 1 só de lideranças, sem integração</h5><p>A primeira onda cobre VP a gerente. O público operacional entra em fase posterior. Integração e SSO ficam para depois, e a base entra por planilha de importação.</p></div>
+      <div class="pc"><span class="tag">Calendário</span><h5>Recesso, volta das BPs e Carnaval</h5><p>Recesso coletivo de 19/12 a 04/01, BPs de volta em 11/01 e Carnaval de 08/02 a 10/02. Por isso o kickoff é em 11/01 e o treinamento acontece depois do Carnaval.</p></div>
+      <div class="pc"><span class="tag">Dependência</span><h5>Assinatura em 18/12</h5><p>É a última data viável antes do recesso. Compras, TI e LGPD abrem em paralelo desde 03/12 para o contrato não travar no processo interno.</p></div>
+      <div class="pc"><span class="tag">Cliente</span><h5>Entregas do RH Viveo</h5><p>Competências, comportamentos e potencial definidos até 11/12, base de lideranças validada até 22/01 e cerca de 1,5 mês de respostas. Calibração e devolutivas ficam para abril e maio, a confirmar.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>impulseup × Viveo · Jornada de implantação da Avaliação de Desempenho</span>
+    <span>Datas em horário de Brasília</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var WD=['dom','seg','ter','qua','qui','sex','sáb'];
+  function D(s){ return new Date(s+'T12:00:00'); }
+  function f(s){ var d=D(s); return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2); }
+  function fw(s){ return f(s)+' '+WD[D(s).getDay()]; }
+  function days(a,b){ return Math.round((D(b)-D(a))/86400000); }
+
+  var PH=[
+    {id:'p1',c:'var(--p1)',n:'Fase 1',nm:'Negociar e assinar',s:'2026-12-02',e:'2026-12-18',short:'Assinar',
+     steps:[
+      {s:'2026-12-02',t:'Reunião de cronograma',d:'A Aline leva o cronograma ao VP e à Simone e pede ajustes: respostas mais longas, treinamento depois do Carnaval e atividades predecessoras.',o:'RH Viveo + impulseup',k:'Reunião',done:1},
+      {s:'2026-12-02',t:'Envio do pacote à Aline',d:'Cronograma revisado, material de perguntas de potencial, proposta, formulário técnico e comparativo.',o:'impulseup',k:'Atividade'},
+      {s:'2026-12-03',t:'Conversa com a Simone e fluxo interno',d:'A Aline busca o valor-alvo de orçamento. A Rafaella abre em paralelo o fluxo de Compras, TI e LGPD.',o:'RH Viveo',k:'Atividade',cli:1},
+      {s:'2026-12-04',t:'Reunião de validação e negociação, 16h30',d:'Revisar o cronograma e fechar o valor-alvo e as opções de escopo.',o:'Aline, Rafaella + impulseup',k:'Reunião'},
+      {s:'2026-12-07',e:'2026-12-11',t:'Competências, comportamentos e potencial',d:'Etapa predecessora da avaliação. O potencial entra no mesmo formulário, com 3 a 5 perguntas.',o:'RH Viveo',k:'Atividade',cli:1},
+      {s:'2026-12-07',t:'Proposta revisada com cenários',d:'Fase 1 de lideranças, itens opcionais separados e valor-alvo do cliente.',o:'impulseup',k:'Atividade'},
+      {s:'2026-12-09',t:'Apresentação à diretoria e aprovação de budget',d:'A Aline com Simone e Arthur. A impulseup apoia com material de defesa. Data a confirmar.',o:'RH Viveo + impulseup',k:'Reunião',cli:1},
+      {s:'2026-12-10',t:'Minuta do contrato enviada',d:'Envio para Compras e Jurídico logo após a aprovação do budget.',o:'impulseup',k:'Atividade'},
+      {s:'2026-12-10',e:'2026-12-16',t:'Avaliação do contrato',d:'Apontamentos até 14/12 deixam tempo para o ajuste final antes da assinatura.',o:'Compras e Jurídico Viveo',k:'Atividade',cli:1},
+      {s:'2026-12-17',t:'Aprovação final e envio para assinatura',d:'Versão final validada pelas duas partes e enviada para assinatura eletrônica.',o:'Viveo + impulseup',k:'Atividade'},
+      {s:'2026-12-18',t:'Assinatura do contrato',d:'Marco que libera a implantação em janeiro.',o:'Viveo + impulseup',k:'Marco',m:1}
+     ]},
+    {id:'p2',c:'var(--p2)',n:'Pausa',nm:'Recesso coletivo Viveo',s:'2026-12-19',e:'2027-01-04',short:'Recesso',rec:1,narrow:1,
+     steps:[
+      {s:'2026-12-19',e:'2027-01-04',t:'Sem atividades do cliente',d:'Recesso coletivo da Viveo. Compras e TI seguem em paralelo, conforme o fluxo aberto em dezembro.',o:'Calendário',k:'Pausa',pausa:1}
+     ]},
+    {id:'p3',c:'var(--p3)',n:'Fase 2',nm:'Implantação em 30 dias',s:'2027-01-05',e:'2027-02-04',short:'Implantação',
+     steps:[
+      {s:'2027-01-05',e:'2027-01-08',t:'Preparação remota',d:'A impulseup monta o ambiente e envia a planilha de base e hierarquia e o formulário técnico.',o:'impulseup',k:'Atividade'},
+      {s:'2027-01-11',t:'Kickoff e planejamento do projeto',d:'Com as BPs de volta, alinhar escopo da fase 1, responsáveis e cronograma.',o:'RH Viveo + impulseup',k:'Reunião'},
+      {s:'2027-01-12',t:'Coleta de requisitos',d:'Modelo de AD, públicos, escalas, fluxo de avaliadores, potencial e regras do ciclo.',o:'RH Viveo + impulseup',k:'Reunião'},
+      {s:'2027-01-12',e:'2027-01-22',t:'Base de lideranças e hierarquia',d:'VP a gerente, enviados por planilha de importação e validados pelo RH. Sem integração nesta fase.',o:'RH Viveo',k:'Atividade',cli:1},
+      {s:'2027-01-18',e:'2027-01-29',t:'Parametrização da AD',d:'Competências, comportamentos, potencial no mesmo formulário e fluxo de avaliação na plataforma.',o:'impulseup + RH Viveo',k:'Atividade'},
+      {s:'2027-02-03',t:'Validação final e testes',d:'Ambiente testado de ponta a ponta antes do treinamento e do lançamento.',o:'RH Viveo + impulseup',k:'Reunião'},
+      {s:'2027-02-04',t:'Fim da implantação',d:'Fechamento dos 30 dias, com decisão de seguir para o treinamento e o lançamento.',o:'RH Viveo + impulseup',k:'Marco',m:1}
+     ]},
+    {id:'p4',c:'var(--p4)',n:'Fase 3',nm:'Comunicar e treinar',s:'2027-02-05',e:'2027-02-12',short:'Treinar',
+     steps:[
+      {s:'2027-02-05',t:'Comunicado de lançamento',d:'Sai antes do Carnaval para chegar com antecedência às lideranças.',o:'RH Viveo',k:'Atividade',cli:1},
+      {s:'2027-02-08',e:'2027-02-10',t:'Carnaval',d:'Sem atividades previstas.',o:'Calendário',k:'Pausa',pausa:1},
+      {s:'2027-02-11',e:'2027-02-12',t:'Treinamento das lideranças',d:'De 2 a 3 turmas, depois do Carnaval, para quem avalia sair do treinamento e já fazer.',o:'RH Viveo + impulseup',k:'Reunião'}
+     ]},
+    {id:'p5',c:'var(--p5)',n:'Fase 4',nm:'Rodar a AD e ver resultados',s:'2027-02-15',e:'2027-03-31',short:'Rodar a AD',last:1,
+     steps:[
+      {s:'2027-02-15',t:'Lançamento da AD (go-live)',d:'Avaliação no ar para a fase 1, de VP a gerente.',o:'RH Viveo + impulseup',k:'Marco',m:1},
+      {s:'2027-02-15',e:'2027-03-31',t:'Período de respostas',d:'Cerca de 1,5 mês para autoavaliação e avaliação do gestor, com espaço para agendas cheias.',o:'Lideranças',k:'Atividade',cli:1},
+      {s:'2027-02-22',e:'2027-03-31',t:'Acompanhamento semanal de adesão',d:'Adesão por área e lembretes aos pendentes.',o:'impulseup + RH Viveo',k:'Atividade'},
+      {s:'2027-03-15',e:'2027-03-26',t:'Painel de resultados parciais',d:'Leitura por competência, área e liderança com o que já foi respondido.',o:'impulseup',k:'Atividade'},
+      {s:'2027-03-26',t:'Resultados parciais à diretoria',d:'Entrega da meta da diretoria: resultados da AD coletados em março.',o:'RH Viveo + impulseup',k:'Marco',m:1},
+      {s:'2027-03-31',t:'Encerramento das respostas',d:'Fechamento do período de respostas da fase 1.',o:'impulseup',k:'Marco',m:1}
+     ]},
+    {id:'p6',c:'var(--p6)',n:'Depois',nm:'Abril e maio, a confirmar',s:'2027-04-01',e:'2027-05-31',short:'Depois',narrow:1,future:1,
+     steps:[
+      {s:'2027-04-01',e:'2027-04-30',t:'Calibração',d:'Perfil 360 e formulário de calibração dentro do sistema, com a decisão registrada.',o:'Lideranças + RH Viveo + impulseup',k:'Reunião'},
+      {s:'2027-05-03',e:'2027-05-31',t:'Devolutivas e PDIs',d:'Junto com as movimentações. Público operacional em fase posterior, com data a definir.',o:'Gestores + RH Viveo',k:'Atividade'}
+     ]}
+  ];
+
+  var K=[
+    {v:'18/12',l:'Assinatura do contrato, antes do recesso',c:'var(--p1)'},
+    {v:'11/01',l:'Kickoff, com preparação remota a partir de 05/01',c:'var(--p3)'},
+    {v:'30 dias',l:'Implantação de 05/01 a 04/02, sem integração',c:'var(--p3)'},
+    {v:'15/02',l:'Avaliação de Desempenho no ar, depois do Carnaval',c:'var(--p4)'},
+    {v:'26/03',l:'Resultados parciais à diretoria, com respostas até 31/03',c:'var(--p5)'}
+  ];
+  document.getElementById('kpis').innerHTML=K.map(function(k){return '<div class="kpi" style="--c:'+k.c+'"><div class="v">'+k.v+'</div><div class="l">'+k.l+'</div></div>';}).join('');
+
+  var A='2026-12-01', B='2027-04-10', T=days(A,B)+1;
+  function pct(s){ return (days(A,s)/T*100); }
+  var map=document.getElementById('map'), h='<div class="axis">';
+  PH.forEach(function(p){
+    if(p.future) return;
+    var l=pct(p.s), w=(days(p.s,p.e)+1)/T*100;
+    h+='<div class="seg'+(p.rec?' rec':'')+(p.last?' last':'')+'" style="left:'+l+'%;width:'+w+'%;--c:'+p.c+'" title="'+p.nm+': '+f(p.s)+' a '+f(p.e)+'">'+p.short+'</div>';
+  });
+  h+='</div>';
+  [['2026-12-01','Dez'],['2027-01-01','Jan'],['2027-02-01','Fev'],['2027-03-01','Mar'],['2027-04-01','Abr']].forEach(function(m){
+    h+='<div class="month" style="left:'+pct(m[0])+'%">'+m[1]+'</div>';
+  });
+  var MS=[
+    ['2026-12-18','up','Assinatura','18/12'],
+    ['2027-01-11','down','Kickoff','11/01'],
+    ['2027-02-04','up','Fim da implantação','04/02'],
+    ['2027-02-15','down','AD no ar','15/02'],
+    ['2027-03-26','up','Resultados à diretoria','26/03'],
+    ['2027-03-31','down','Fim das respostas','31/03']
+  ];
+  MS.forEach(function(m){
+    h+='<div class="ms '+m[1]+'" style="left:'+pct(m[0])+'%"><div class="t">'+m[2]+'<small>'+m[3]+'</small></div><div class="pin"></div><div class="dot"></div></div>';
+  });
+  h+='<div class="today" style="left:'+pct('2026-12-02')+'%"><span>Hoje, 02/12</span></div>';
+  map.innerHTML=h;
+
+  var sc=document.getElementById('scroller');
+  sc.innerHTML=PH.map(function(p){
+    var steps=p.steps.map(function(s){
+      var date=s.e? f(s.s)+' a '+f(s.e) : fw(s.s);
+      var cls='step'+(s.m?' marco':'')+(s.pausa?' pausa':'')+(s.done?' feito':'');
+      var badge=s.done? '<span class="badge ok">'+s.k+' · realizada</span>' : '<span class="badge'+(s.cli?' cli':'')+'">'+s.k+(s.cli?' · cliente':'')+'</span>';
+      return '<li class="'+cls+'"><div class="dt"><span class="d">'+date+'</span>'+badge+'</div><h4>'+s.t+'</h4><p>'+s.d+'</p><div class="who">'+s.o+'</div></li>';
+    }).join('');
+    var rg=p.future? 'abril e maio' : f(p.s)+' a '+f(p.e);
+    return '<div class="col'+(p.narrow?' narrow':'')+'" style="--c:'+p.c+'"><div class="chev"><div class="n">'+p.n+'</div><div class="nm">'+p.nm+'</div><div class="rg">'+rg+'</div></div><ul class="steps">'+steps+'</ul></div>';
+  }).join('');
+
+  function go(dir){ var cols=sc.querySelectorAll('.col'), cur=0, x=sc.scrollLeft;
+    cols.forEach(function(c,i){ if(c.offsetLeft-sc.offsetLeft<=x+20) cur=i; });
+    var n=Math.max(0,Math.min(cols.length-1,cur+dir));
+    sc.scrollTo({left:cols[n].offsetLeft-sc.offsetLeft,behavior:'smooth'}); }
+  document.getElementById('prev').onclick=function(){go(-1);};
+  document.getElementById('next').onclick=function(){go(1);};
+  sc.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();go(1);} if(e.key==='ArrowLeft'){e.preventDefault();go(-1);} });
+
+  (function(){
+    var n=new Date(), t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()), tg=new Date(2026,11,18);
+    var r=Math.round((tg-t0)/86400000), el=document.getElementById('cd');
+    if(r>1) el.textContent='faltam '+r+' dias'; else if(r===1) el.textContent='falta 1 dia'; else if(r===0) el.textContent='é hoje'; else el.style.display='none';
+  })();
+
+  var root=document.documentElement;
+  try{ var sv=localStorage.getItem('iup-theme'); if(sv) root.setAttribute('data-theme',sv); }catch(e){}
+  document.getElementById('tgl').onclick=function(){
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',n);
+    try{ localStorage.setItem('iup-theme',n); }catch(e){}
+  };
+})();
+</script>
+</body>
+</html>
