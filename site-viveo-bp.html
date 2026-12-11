@@ -121,6 +121,18 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px;}
 .strat-card h4{font-size:15px;margin-bottom:6px;}
 .strat-card p{font-size:12.5px;color:var(--mut);}
 @media (max-width:900px){.goal{grid-template-columns:1fr;}.strat{grid-template-columns:1fr;}}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.vid{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;}
+.vid:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px);justify-self:center;}
+.vid-h{display:grid;grid-template-columns:36px 1fr;gap:12px;flex:1;}
+.vid-h .n{width:36px;height:36px;border-radius:50%;background:var(--pbg);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.vid-h h4{font-size:15px;}.vid-h p{font-size:12.5px;color:var(--mut);}
+.vid-frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--p3);}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.vid-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--p2);border-radius:12px;color:var(--p2);font-size:12.5px;font-weight:600;}
+.vid-ph i{width:46px;height:46px;border-radius:50%;background:var(--pbg);position:relative;}
+.vid-ph i::after{content:"";position:absolute;left:18px;top:14px;border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent #fff;}
+@media (max-width:900px){.vids{grid-template-columns:1fr;}.vid:last-child:nth-child(odd){width:100%;}}
 footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;font-size:11px;color:var(--mut);}
 @media (max-width:900px){.kpis,.kpis.three,.dores,.steps{grid-template-columns:1fr 1fr;}.chart-grid,.two,.levers,.invest{grid-template-columns:1fr;}}
 @media (max-width:560px){.kpis,.kpis.three,.dores,.steps{grid-template-columns:1fr;}.bar-row{grid-template-columns:1fr;gap:6px;}.hero{padding:24px 20px;}.cmp td:first-child{width:auto;}}
@@ -162,7 +174,7 @@ c96 -48 146 -159 139 -306 -7 -133 -51 -215 -143 -264 -61 -33 -184 -31 -245
 <nav>
 <button data-v="cenario" class="active"><span class="n">01</span>Cenário atual e impactos</button>
 <button data-v="solucoes"><span class="n">02</span>Análise de soluções</button>
-<button data-v="proposta"><span class="n">03</span>Proposta comercial</button>
+<button data-v="apresentacao"><span class="n">03</span>Apresentação da solução</button>
 </nav></div></header>
 <main>
 <section class="panel active" id="t1">
@@ -254,46 +266,30 @@ c96 -48 146 -159 139 -306 -7 -133 -51 -215 -143 -264 -61 -33 -184 -31 -245
 </section>
 <section class="panel" id="t3">
   <div class="hero small">
-    <span class="eyebrow">Proposta comercial</span>
-    <h1>Um investimento que se paga com uma única saída crítica evitada</h1>
-    <p>Escopo inicial focado na liderança, onde está o maior risco de sucessão, com possibilidade de expansão para toda a companhia.</p>
+    <span class="eyebrow">Apresentação da solução</span>
+    <h1>A impulseup na prática, nos pontos que mais importam para a Viveo</h1>
+    <p>Cinco demonstrações curtas, ligadas a sucessão, governança de metas e visão de talentos.</p>
   </div>
-  <div class="invest">
-    <div class="inv-main"><span>Investimento anual</span><div class="v">R$ 60 mil</div><div class="l">equivalente a R$ 5 mil por mês · 580 usuários</div></div>
-    <div class="inv-scope"><h4>Escopo considerado</h4><ul>
-      <li>Avaliação de desempenho da liderança, cerca de 580 pessoas, nos formatos 360, 270 e 180</li>
-      <li>Calibração, Nine Box e planejamento de sucessão no mesmo ambiente da avaliação</li>
-      <li>Metas com fluxo de aprovação e alinhamento aos objetivos da empresa</li>
-      <li>Implementação antes da abertura do ciclo, prevista para janeiro de 2027</li></ul></div>
+  <div class="vids">
+    <article class="vid"><div class="vid-h"><div class="n">01</div><div><h4>Nine Box</h4><p>Calibração e posicionamento dos talentos no mesmo ambiente da avaliação.</p></div></div>
+      <div class="vid-frame" data-video="1"><div class="vid-ph"><i></i><span>Vídeo em breve</span></div></div></article>
+    <article class="vid"><div class="vid-h"><div class="n">02</div><div><h4>Sucessão</h4><p>Planejamento de sucessão para posições-chave, com sucessores identificados antes da saída.</p></div></div>
+      <div class="vid-frame" data-video="2"><div class="vid-ph"><i></i><span>Vídeo em breve</span></div></div></article>
+    <article class="vid"><div class="vid-h"><div class="n">03</div><div><h4>Gestão de metas</h4><p>Metas alinhadas aos objetivos da empresa, com fórmulas de cálculo de progresso.</p></div></div>
+      <div class="vid-frame" data-video="3"><div class="vid-ph"><i></i><span>Vídeo em breve</span></div></div></article>
+    <article class="vid"><div class="vid-h"><div class="n">04</div><div><h4>Fluxo de aprovação de metas</h4><p>Aprovação em camadas, do colaborador ao gestor e ao DHO, com validação final.</p></div></div>
+      <div class="vid-frame" data-video="4"><div class="vid-ph"><i></i><span>Vídeo em breve</span></div></div></article>
+    <article class="vid"><div class="vid-h"><div class="n">05</div><div><h4>Visão 360 do colaborador</h4><p>Avaliação, potencial, metas e sucessão reunidos em uma única página.</p></div></div>
+      <div class="vid-frame" data-video="5"><div class="vid-ph"><i></i><span>Vídeo em breve</span></div></div></article>
   </div>
-  <div class="kpis three">
-    <div class="kpi"><div class="v">8x</div><div class="l">custo de uma saída crítica (modelo completo) em relação ao investimento anual</div></div>
-    <div class="kpi"><div class="v">1,5x</div><div class="l">mesmo no piso conservador, uma saída evitada supera o investimento do ano</div></div>
-    <div class="kpi"><div class="v">24x</div><div class="l">custo das três saídas recentes em relação ao investimento anual</div></div>
-  </div>
-  <div class="card">
-    <div class="card-t">Investimento comparado ao custo de uma saída crítica</div>
-    <div class="card-s">Valores anuais, em R$, com as premissas apresentadas no cenário atual</div>
-    <div class="bars"><div class="bar-row"><div class="bar-label">Investimento anual<small>Projeto proposto</small></div><div class="bar-track"><div class="bar-fill acc" data-w="4.2">R$ 60 mil</div></div></div>
-<div class="bar-row"><div class="bar-label">Uma saída crítica (piso)<small>Só a vacância</small></div><div class="bar-track"><div class="bar-fill soft" data-w="6.2">R$ 90 mil</div></div></div>
-<div class="bar-row"><div class="bar-label">Uma saída crítica<small>Modelo completo</small></div><div class="bar-track"><div class="bar-fill " data-w="33.3">R$ 480 mil</div></div></div>
-<div class="bar-row"><div class="bar-label">As três saídas recentes<small>Modelo completo</small></div><div class="bar-track"><div class="bar-fill dark" data-w="100.0">R$ 1,44 mi</div></div></div></div>
-    <div class="note">Ponto de equilíbrio: evitar uma única saída crítica a cada oito anos, ou repor internamente um sucessor mapeado, já cobre o investimento.</div>
-  </div>
-  <h2 class="sec">Caminho para aprovação</h2>
-  <p class="sec-sub">Etapas até o início do ciclo de 2027</p>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><h4>Validar premissas</h4><p>Substituir as premissas do modelo por dados internos: remuneração das posições, tempo real de reposição e uso de busca externa.</p></div>
-    <div class="step"><div class="n">2</div><h4>Rodadas do orçamento</h4><p>Apresentação ao FP&amp;A e à alta liderança dentro das rodadas de orçamento de 2027.</p></div>
-    <div class="step"><div class="n">3</div><h4>Aprovação e contratação</h4><p>Aprovação formal, revisão jurídica e assinatura.</p></div>
-    <div class="step"><div class="n">4</div><h4>Implementação</h4><p>Configuração do ciclo e da sucessão antes da abertura da avaliação, em janeiro de 2027.</p></div>
-  </div>
-  <div class="note wide">Evolução possível: estender o ciclo para toda a companhia, incluindo o público operacional via WhatsApp, com escopo e investimento a definir em uma segunda etapa.</div>
 </section></main>
 <footer>Documento de defesa do projeto · Viveo · Outubro de 2026</footer>
 <script>
 (function(){
-  var views={"cenario":"t1","solucoes":"t2","proposta":"t3"};
+  /* Links dos vídeos (URL de incorporação do YouTube ou Drive), por número do espaço */
+  var VIDEOS={1:"",2:"",3:"",4:"",5:""};
+  document.querySelectorAll('.vid-frame').forEach(function(f){var u=VIDEOS[f.dataset.video];if(!u)return;var i=document.createElement('iframe');i.src=u;i.title=f.parentNode.querySelector('h4').textContent;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;f.innerHTML='';f.appendChild(i);});
+  var views={"cenario":"t1","solucoes":"t2","apresentacao":"t3"};
   function anim(p){p.querySelectorAll('.bar-fill').forEach(function(e){e.style.width='0';});requestAnimationFrame(function(){setTimeout(function(){p.querySelectorAll('.bar-fill').forEach(function(e){e.style.width=e.getAttribute('data-w')+'%';});},60);});}
   function show(v){var id=views[v]||'t1';document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id===id);});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('active',b.dataset.v===(views[v]?v:'cenario'));});anim(document.getElementById(id));window.scrollTo(0,0);}
   document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){if(location.hash!=='#'+b.dataset.v){location.hash=b.dataset.v;}else{show(b.dataset.v);}});});
