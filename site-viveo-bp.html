@@ -268,7 +268,7 @@ c96 -48 146 -159 139 -306 -7 -133 -51 -215 -143 -264 -61 -33 -184 -31 -245
   <div class="hero small">
     <span class="eyebrow">Apresentação da solução</span>
     <h1>A impulseup na prática, nos pontos que mais importam para a Viveo</h1>
-    <p>Cinco demonstrações curtas, ligadas a sucessão, governança de metas e visão de talentos.</p>
+    <p>Quatro demonstrações curtas, ligadas a sucessão, gestão de metas e visão de talentos.</p>
   </div>
   <div class="vids">
     <article class="vid"><div class="vid-h"><div class="n">01</div><div><h4>Nine Box</h4><p>Calibração e posicionamento dos talentos no mesmo ambiente da avaliação.</p></div></div>
@@ -277,17 +277,15 @@ c96 -48 146 -159 139 -306 -7 -133 -51 -215 -143 -264 -61 -33 -184 -31 -245
       <div class="vid-frame" data-video="2"><div class="vid-ph"><i></i><span>Vídeo em breve</span></div></div></article>
     <article class="vid"><div class="vid-h"><div class="n">03</div><div><h4>Gestão de metas</h4><p>Metas alinhadas aos objetivos da empresa, com fórmulas de cálculo de progresso.</p></div></div>
       <div class="vid-frame" data-video="3"><div class="vid-ph"><i></i><span>Vídeo em breve</span></div></div></article>
-    <article class="vid"><div class="vid-h"><div class="n">04</div><div><h4>Fluxo de aprovação de metas</h4><p>Aprovação em camadas, do colaborador ao gestor e ao DHO, com validação final.</p></div></div>
+    <article class="vid"><div class="vid-h"><div class="n">04</div><div><h4>Visão 360 do colaborador</h4><p>Avaliação, potencial, metas e sucessão reunidos em uma única página.</p></div></div>
       <div class="vid-frame" data-video="4"><div class="vid-ph"><i></i><span>Vídeo em breve</span></div></div></article>
-    <article class="vid"><div class="vid-h"><div class="n">05</div><div><h4>Visão 360 do colaborador</h4><p>Avaliação, potencial, metas e sucessão reunidos em uma única página.</p></div></div>
-      <div class="vid-frame" data-video="5"><div class="vid-ph"><i></i><span>Vídeo em breve</span></div></div></article>
   </div>
 </section></main>
 <footer>Documento de defesa do projeto · Viveo · Outubro de 2026</footer>
 <script>
 (function(){
   /* Links dos vídeos (URL de incorporação do YouTube ou Drive), por número do espaço */
-  var VIDEOS={1:"",2:"",3:"",4:"",5:""};
+  var VIDEOS={1:"https://player.vimeo.com/video/1228927031",2:"https://player.vimeo.com/video/1254621214",3:"https://player.vimeo.com/video/1254621215",4:"https://player.vimeo.com/video/1198203731"};
   document.querySelectorAll('.vid-frame').forEach(function(f){var u=VIDEOS[f.dataset.video];if(!u)return;var i=document.createElement('iframe');i.src=u;i.title=f.parentNode.querySelector('h4').textContent;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;f.innerHTML='';f.appendChild(i);});
   var views={"cenario":"t1","solucoes":"t2","apresentacao":"t3"};
   function anim(p){p.querySelectorAll('.bar-fill').forEach(function(e){e.style.width='0';});requestAnimationFrame(function(){setTimeout(function(){p.querySelectorAll('.bar-fill').forEach(function(e){e.style.width=e.getAttribute('data-w')+'%';});},60);});}
